@@ -1,0 +1,57 @@
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.venv/
+venv/
+
+# Python and tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Local data, model weights, training/evaluation artifacts and runtime state
+/data/
+/datasets/
+/models/
+/models_registry/
+/results/
+/mlruns/
+/gliner_datasets/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.lock.tmp
+*.log
+*.zip
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Runtime version selections and private local certificates
+/configs/active_models.json
+/configs/active_prompts.json
+/configs/version_history.json
+/certs/
+*.pem
+*.key
+
+# Local inspection exports
+project_structure*.txt
+structure_v2.txt
+pip-freeze-before*.txt
+flake8-report.txt

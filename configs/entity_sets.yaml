@@ -1,0 +1,17 @@
+entity_sets:
+  new_order:
+    title: Новый заказ
+    entities:
+      - leads
+      - event_type
+      - event_date
+      - event_time
+      - region
+      - city
+      - guest_count
+      - agent_id
+      - agent_name
+      - celebrants
+      - occasion_date
+      - order_tags
+      - comment

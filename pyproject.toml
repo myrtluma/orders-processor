@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "orders-processor"
+version = "0.1.0"
+description = "Система обработки и распределения заявок"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+# Versions already pinned in the previous requirements are preserved.
+presidio-analyzer = "*"
+spacy = ">=3.8,<3.9"
+ru-core-news-lg = { url = "https://github.com/explosion/spacy-models/releases/download/ru_core_news_lg-3.8.0/ru_core_news_lg-3.8.0-py3-none-any.whl" }
+natasha = "*"
+python-dotenv = "*"
+gigachat = "*"
+jsonschema = "*"
+sqlalchemy = { version = "*", extras = ["asyncio"] }
+aiosqlite = "*"
+alembic = "*"
+filelock = "*"
+pyyaml = "*"
+openpyxl = "*"
+phonenumbers = "*"
+prometheus-client = "0.22.1"
+mlflow-skinny = "3.5.1"
+gliner = "0.2.30"
+torch = { version = ">=2,<3", source = "pytorch-cpu" }
+
+# Prompt optimization is run offline, not in the live application container.
+[tool.poetry.group.optimization]
+optional = true
+
+[tool.poetry.group.optimization.dependencies]
+dspy = "3.1.0"
+litellm = "*"
+numpy = "*"
+
+[tool.poetry.group.dev.dependencies]
+black = "25.11.0"
+flake8 = "7.3.0"
+pre-commit = "4.3.0"
+
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = '''/(\.venv|\.git|\.idea|data|datasets|models|models_registry|results|mlruns|gliner_datasets)/'''

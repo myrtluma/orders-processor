@@ -1,0 +1,22 @@
+seed: 42
+datasets: [nonstandard_template, free_form]
+modes: [raw, normalized]
+optimizers: [gepa, miprov2, simba]
+# Maximum SDK chat invocations per experiment, including reflection and final evaluation.
+max_api_calls: 600
+# Reserve up to two extraction attempts per pilot example.
+# Full train and fixed validation_pilot; no access to test during compilation.
+gepa:
+  max_metric_calls: 180
+  reflection_minibatch_size: 3
+miprov2:
+  num_candidates: 4
+  num_trials: 6
+  max_bootstrapped_demos: 2
+  max_labeled_demos: 2
+  minibatch_size: 12
+simba:
+  bsize: 12
+  num_candidates: 3
+  max_steps: 3
+  max_demos: 2

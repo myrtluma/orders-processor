@@ -1,0 +1,26 @@
+# Hooks use the same pinned versions as pyproject.toml.
+repos:
+  - repo: https://github.com/psf/black
+    rev: 25.11.0
+    hooks:
+      - id: black
+        files: '^(?:(?:app|tests|scripts|migrations)/.*\.py|main\.py)$'
+        language_version: python3.12
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        files: '^(?:(?:app|tests|scripts|migrations)/.*\.py|main\.py)$'
+        language_version: python3.12
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace

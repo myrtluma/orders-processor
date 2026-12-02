@@ -1,0 +1,23 @@
+# Deny by default: only code and dependency manifests enter the build context.
+**
+!Dockerfile
+!requirements.txt
+!requirements-mlops.txt
+!requirements-gliner.txt
+!main.py
+!alembic.ini
+!app/
+!app/**
+!scripts/
+!scripts/**
+!migrations/
+!migrations/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.db
+**/*.sqlite*
+**/*.log
+**/*.zip

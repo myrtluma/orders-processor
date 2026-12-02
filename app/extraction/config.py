@@ -1,0 +1,18 @@
+import os
+
+from app.config import BASE_DIR
+
+
+GIGACHAT_CREDENTIALS = os.getenv("GIGACHAT_CREDENTIALS")
+GIGACHAT_SCOPE = os.getenv("GIGACHAT_SCOPE", "GIGACHAT_API_PERS")
+
+GIGACHAT_BASE_URL = "https://api.giga.chat/v1"
+GIGACHAT_MODEL = "GigaChat-2-Pro"
+
+GIGACHAT_CA_BUNDLE_FILE = str(BASE_DIR / "certs" / "russian_trusted_root_ca_pem.crt")
+
+GIGACHAT_TIMEOUT = 60
+GIGACHAT_MAX_TOKENS = 1500
+
+GIGACHAT_INPUT_PRICE_PER_MILLION = None
+GIGACHAT_OUTPUT_PRICE_PER_MILLION = None

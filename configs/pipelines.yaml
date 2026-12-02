@@ -1,0 +1,71 @@
+pipelines:
+
+  ignored:
+    enabled: true
+    skip: true
+
+  standard_template:
+    enabled: true
+    skip: false
+    entity_set: new_order
+
+    processing:
+      context_collector: null
+      extractor: python_standard
+      validator: default_validator
+      normalizer: default_normalizer
+      registrar: order_registrar
+      assigner: default_assigner
+      responder: order_responder
+
+    mlops:
+      feedback: null
+      evaluator: null
+      drift_detector: null
+      optimizer: null
+      trainer: null
+      hyperparameter_tuner: null
+
+  nonstandard_template:
+    enabled: true
+    skip: false
+    entity_set: new_order
+
+    processing:
+      context_collector: null
+      extractor: gigachat
+      validator: default_validator
+      normalizer: default_normalizer
+      registrar: order_registrar
+      assigner: default_assigner
+      responder: order_responder
+
+    mlops:
+      feedback: null
+      evaluator: null
+      drift_detector: null
+      optimizer: null
+      trainer: null
+      hyperparameter_tuner: null
+
+  free_form:
+    enabled: true
+    skip: false
+    entity_set: new_order
+
+    processing:
+      context_collector: default_collector
+      extractor: gigachat
+      validator: default_validator
+      normalizer: default_normalizer
+      registrar: order_registrar
+      assigner: default_assigner
+      responder: order_responder
+
+    mlops:
+      feedback: null
+      evaluator: null
+      drift_detector: null
+      optimizer: null
+      trainer: null
+      hyperparameter_tuner: null

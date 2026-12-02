@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "note": "Historical evaluation predictions on synthetic datasets. Legacy model names/prompt names; exact weights/prompt digest not recorded. Reference is not production prevalence.",
+  "baselines": [
+    {
+      "kind": "nonstandard_template",
+      "extractor": "gigachat",
+      "mode": "raw",
+      "model": "GigaChat-2-Pro",
+      "prompt_name": "orders",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 49,
+      "profile": {
+        "context_chars": {
+          "3": 39,
+          "4": 10
+        },
+        "context_messages": {
+          "0": 49
+        },
+        "order_count": {
+          "1": 48,
+          "0": 1
+        },
+        "has_rejection": {
+          "0": 49
+        },
+        "field_lead_name": {
+          "1": 48
+        },
+        "field_lead_phone": {
+          "1": 48
+        },
+        "field_event_type": {
+          "1": 45,
+          "0": 3
+        },
+        "field_event_date": {
+          "1": 45,
+          "0": 3
+        },
+        "field_event_time": {
+          "1": 43,
+          "0": 5
+        },
+        "field_region": {
+          "1": 43,
+          "0": 5
+        },
+        "field_city": {
+          "1": 9,
+          "0": 39
+        },
+        "field_guest_count": {
+          "1": 45,
+          "0": 3
+        },
+        "field_agent_id": {
+          "1": 19,
+          "0": 29
+        },
+        "field_agent_name": {
+          "1": 46,
+          "0": 2
+        },
+        "field_celebrants": {
+          "1": 33,
+          "0": 15
+        },
+        "field_occasion_date": {
+          "0": 47,
+          "1": 1
+        },
+        "field_order_tags": {
+          "0": 48
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.9173457508731082
+    },
+    {
+      "kind": "nonstandard_template",
+      "extractor": "gigachat",
+      "mode": "normalized",
+      "model": "GigaChat-2-Pro",
+      "prompt_name": "orders",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 49,
+      "profile": {
+        "context_chars": {
+          "3": 39,
+          "4": 10
+        },
+        "context_messages": {
+          "0": 49
+        },
+        "order_count": {
+          "1": 47,
+          "0": 1,
+          "2": 1
+        },
+        "has_rejection": {
+          "0": 49
+        },
+        "field_lead_name": {
+          "1": 48
+        },
+        "field_lead_phone": {
+          "1": 48
+        },
+        "field_event_type": {
+          "1": 48
+        },
+        "field_event_date": {
+          "1": 46,
+          "0": 2
+        },
+        "field_event_time": {
+          "1": 48
+        },
+        "field_region": {
+          "1": 45,
+          "0": 3
+        },
+        "field_city": {
+          "0": 40,
+          "1": 8
+        },
+        "field_guest_count": {
+          "1": 46,
+          "0": 2
+        },
+        "field_agent_id": {
+          "1": 20,
+          "0": 28
+        },
+        "field_agent_name": {
+          "1": 47,
+          "0": 1
+        },
+        "field_celebrants": {
+          "1": 33,
+          "0": 15
+        },
+        "field_occasion_date": {
+          "0": 48
+        },
+        "field_order_tags": {
+          "0": 48
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.9088863892013498
+    },
+    {
+      "kind": "free_form",
+      "extractor": "gigachat",
+      "mode": "raw",
+      "model": "GigaChat-2-Pro",
+      "prompt_name": "orders",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 50,
+      "profile": {
+        "context_chars": {
+          "0": 33,
+          "1": 12,
+          "3": 1,
+          "2": 4
+        },
+        "context_messages": {
+          "0": 39,
+          "2": 4,
+          "1": 7
+        },
+        "order_count": {
+          "0": 36,
+          "1": 13,
+          "2": 1
+        },
+        "has_rejection": {
+          "0": 50
+        },
+        "field_lead_name": {
+          "1": 14
+        },
+        "field_lead_phone": {
+          "1": 14
+        },
+        "field_event_type": {
+          "0": 13,
+          "1": 1
+        },
+        "field_event_date": {
+          "1": 7,
+          "0": 7
+        },
+        "field_event_time": {
+          "0": 12,
+          "1": 2
+        },
+        "field_region": {
+          "0": 12,
+          "1": 2
+        },
+        "field_city": {
+          "0": 12,
+          "1": 2
+        },
+        "field_guest_count": {
+          "0": 11,
+          "1": 3
+        },
+        "field_agent_id": {
+          "1": 8,
+          "0": 6
+        },
+        "field_agent_name": {
+          "1": 7,
+          "0": 7
+        },
+        "field_celebrants": {
+          "0": 10,
+          "1": 4
+        },
+        "field_occasion_date": {
+          "0": 11,
+          "1": 3
+        },
+        "field_order_tags": {
+          "0": 14
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.6951219512195121
+    },
+    {
+      "kind": "free_form",
+      "extractor": "gigachat",
+      "mode": "normalized",
+      "model": "GigaChat-2-Pro",
+      "prompt_name": "orders",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 50,
+      "profile": {
+        "context_chars": {
+          "0": 33,
+          "1": 12,
+          "3": 1,
+          "2": 4
+        },
+        "context_messages": {
+          "0": 39,
+          "2": 4,
+          "1": 7
+        },
+        "order_count": {
+          "0": 35,
+          "1": 14,
+          "2": 1
+        },
+        "has_rejection": {
+          "0": 50
+        },
+        "field_lead_name": {
+          "1": 15
+        },
+        "field_lead_phone": {
+          "1": 15
+        },
+        "field_event_type": {
+          "0": 10,
+          "1": 5
+        },
+        "field_event_date": {
+          "1": 10,
+          "0": 5
+        },
+        "field_event_time": {
+          "0": 13,
+          "1": 2
+        },
+        "field_region": {
+          "0": 9,
+          "1": 6
+        },
+        "field_city": {
+          "0": 7,
+          "1": 8
+        },
+        "field_guest_count": {
+          "0": 12,
+          "1": 3
+        },
+        "field_agent_id": {
+          "1": 10,
+          "0": 5
+        },
+        "field_agent_name": {
+          "1": 9,
+          "0": 6
+        },
+        "field_celebrants": {
+          "0": 11,
+          "1": 4
+        },
+        "field_occasion_date": {
+          "0": 15
+        },
+        "field_order_tags": {
+          "0": 15
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.7351351351351352
+    },
+    {
+      "kind": "free_form",
+      "extractor": "gliner_relex",
+      "mode": "raw",
+      "model": "v1",
+      "prompt_name": "",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 50,
+      "profile": {
+        "context_chars": {
+          "0": 33,
+          "1": 12,
+          "3": 1,
+          "2": 4
+        },
+        "context_messages": {
+          "0": 39,
+          "2": 4,
+          "1": 7
+        },
+        "order_count": {
+          "0": 36,
+          "1": 14
+        },
+        "has_rejection": {
+          "0": 49,
+          "1": 1
+        },
+        "field_lead_name": {
+          "1": 14
+        },
+        "field_lead_phone": {
+          "1": 14
+        },
+        "field_event_type": {
+          "0": 11,
+          "1": 3
+        },
+        "field_event_date": {
+          "1": 11,
+          "0": 3
+        },
+        "field_event_time": {
+          "0": 12,
+          "1": 2
+        },
+        "field_region": {
+          "0": 13,
+          "1": 1
+        },
+        "field_city": {
+          "0": 13,
+          "1": 1
+        },
+        "field_guest_count": {
+          "0": 11,
+          "1": 3
+        },
+        "field_agent_id": {
+          "1": 9,
+          "0": 5
+        },
+        "field_agent_name": {
+          "1": 11,
+          "0": 3
+        },
+        "field_celebrants": {
+          "0": 10,
+          "1": 4
+        },
+        "field_occasion_date": {
+          "0": 14
+        },
+        "field_order_tags": {
+          "0": 14
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.8
+    },
+    {
+      "kind": "nonstandard_template",
+      "extractor": "gliner_relex",
+      "mode": "raw",
+      "model": "v1",
+      "prompt_name": "",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 49,
+      "profile": {
+        "context_chars": {
+          "3": 39,
+          "4": 10
+        },
+        "context_messages": {
+          "0": 49
+        },
+        "order_count": {
+          "1": 45,
+          "0": 4
+        },
+        "has_rejection": {
+          "0": 46,
+          "1": 3
+        },
+        "field_lead_name": {
+          "1": 42,
+          "0": 3
+        },
+        "field_lead_phone": {
+          "1": 45
+        },
+        "field_event_type": {
+          "1": 44,
+          "0": 1
+        },
+        "field_event_date": {
+          "1": 43,
+          "0": 2
+        },
+        "field_event_time": {
+          "1": 44,
+          "0": 1
+        },
+        "field_region": {
+          "1": 38,
+          "0": 7
+        },
+        "field_city": {
+          "0": 43,
+          "1": 2
+        },
+        "field_guest_count": {
+          "1": 43,
+          "0": 2
+        },
+        "field_agent_id": {
+          "0": 45
+        },
+        "field_agent_name": {
+          "1": 43,
+          "0": 2
+        },
+        "field_celebrants": {
+          "1": 45
+        },
+        "field_occasion_date": {
+          "0": 45
+        },
+        "field_order_tags": {
+          "0": 45
+        }
+      },
+      "split": "validation_pilot",
+      "entity_f1": 0.9437652811735942
+    },
+    {
+      "kind": "standard_template",
+      "extractor": "python_standard",
+      "mode": "raw",
+      "model": "python_standard",
+      "prompt_name": "",
+      "version": null,
+      "source": "evaluation_predictions",
+      "examples": 205,
+      "profile": {
+        "context_chars": {
+          "4": 65,
+          "2": 122,
+          "5": 10,
+          "3": 8
+        },
+        "context_messages": {
+          "0": 205
+        },
+        "order_count": {
+          "1": 205
+        },
+        "has_rejection": {
+          "0": 205
+        },
+        "field_lead_name": {
+          "1": 81,
+          "0": 124
+        },
+        "field_lead_phone": {
+          "1": 205
+        },
+        "field_event_type": {
+          "0": 205
+        },
+        "field_event_date": {
+          "0": 161,
+          "1": 44
+        },
+        "field_event_time": {
+          "0": 205
+        },
+        "field_region": {
+          "1": 82,
+          "0": 123
+        },
+        "field_city": {
+          "0": 178,
+          "1": 27
+        },
+        "field_guest_count": {
+          "0": 175,
+          "1": 30
+        },
+        "field_agent_id": {
+          "0": 197,
+          "1": 8
+        },
+        "field_agent_name": {
+          "0": 198,
+          "1": 7
+        },
+        "field_celebrants": {
+          "0": 205
+        },
+        "field_occasion_date": {
+          "0": 205
+        },
+        "field_order_tags": {
+          "0": 205
+        }
+      },
+      "split": "standard_dataset",
+      "entity_f1": 0.9842931937172775
+    }
+  ]
+}

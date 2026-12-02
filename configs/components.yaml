@@ -1,0 +1,102 @@
+components:
+
+  classifiers:
+    default_classifier:
+      type: rules
+      ignored:
+        - Заказ записан
+        - Отсутствуют в операционке
+      standard:
+        website:
+          - Заявка с сайта napominki.ru
+          - Заявка с сайта bankety.example
+        call:
+          - 'Проект: Новый проект'
+        request:
+          - Новая заявка от
+      nonstandard_required: Тип заказа
+      nonstandard_any:
+        - Отдел
+        - Отд
+        - Номер заказа
+
+  context_collectors:
+    default_collector:
+      type: time_window
+      initial_wait_seconds: 60
+      continuation_wait_seconds: 30
+      max_wait_seconds: 180
+
+  anonymizers:
+    default_anonymizer:
+      type: presidio
+
+  extractors:
+    python_standard:
+      type: python
+      output_mode: raw
+      execution: local
+      anonymizer: null
+
+    gliner_relex:
+      type: gliner_relex
+      output_mode: raw
+      execution: local
+      anonymizer: null
+      model_path: models/gliner_relex/v1
+      device: cpu
+      threshold: 0.5
+      relation_threshold: 0.5
+
+    gigachat:
+      type: gigachat
+      output_mode: normalized
+      execution: external
+      anonymizer: default_anonymizer
+      prompt: orders
+
+  validators:
+    default_validator:
+      type: entity_schema
+
+  normalizers:
+    default_normalizer:
+      type: entity_rules
+
+  registrars:
+    order_registrar:
+      type: order
+      required_fields:
+        - leads[].phones[]
+
+  assigners:
+    default_assigner:
+      type: balanced_round_robin
+
+  responders:
+    order_responder:
+      type: template
+      template: order_registered
+
+  feedback_providers:
+    human_feedback:
+      type: human
+
+  evaluators:
+    default_evaluator:
+      type: entity_metrics
+
+  drift_detectors:
+    template_drift:
+      type: statistics
+
+    free_form_drift:
+      type: embeddings
+
+  optimizers:
+    dspy_optimizer:
+      type: dspy
+
+  trainers: {}
+
+  hyperparameter_tuners: {}

@@ -1,0 +1,13 @@
+# Explicit opt-in via main.py --metrics --lifecycle. No external calls here.
+mlops:
+  drift:
+    window_contexts: 200
+    minimum_current: 30
+    minimum_reference: 20
+    threshold: 0.20
+    baseline_path: configs/drift_baselines.json
+  feedback:
+    minimum_reviewed: 20
+    quality_drop: 0.05
+    minimum_training_examples: 20
+  refresh_seconds: 30

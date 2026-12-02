@@ -1,0 +1,67 @@
+services:
+  orders_processor:
+    build: .
+    init: true
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: ${CONTAINER_DATABASE_PATH:-/app/data/orders.db}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    command: ["python", "main.py", "${ORDERS_RUN_MODE:---watch}", "--metrics", "--lifecycle"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+      - ./models_registry:/app/models_registry
+      - ./configs:/app/configs
+      - ./certs:/app/certs:ro
+      - ./results:/app/results
+      - ./datasets:/app/datasets:ro
+    depends_on:
+      - mlflow
+      - prometheus
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/metrics', timeout=5).close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.5.1
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --serve-artifacts
+      - --allowed-hosts
+      - "localhost:*,127.0.0.1:*,mlflow:5000"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.5.5
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./configs/prometheus.container.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    restart: unless-stopped
+volumes:
+  mlflow_data:
+  prometheus_data:

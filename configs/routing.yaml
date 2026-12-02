@@ -1,0 +1,11 @@
+routing:
+
+  classifier: default_classifier
+
+  default_pipeline: free_form
+
+  routes:
+    ignored: ignored
+    standard_template: standard_template
+    nonstandard_template: nonstandard_template
+    free_form: free_form

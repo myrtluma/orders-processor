@@ -1,0 +1,39 @@
+{
+  "managers": [
+    {
+      "id": 1,
+      "name": "Анна",
+      "queue_position": 1
+    },
+    {
+      "id": 2,
+      "name": "Борис",
+      "queue_position": 2
+    },
+    {
+      "id": 3,
+      "name": "Виктория",
+      "queue_position": 3
+    }
+  ],
+  "shifts": [
+    {
+      "manager_id": 1,
+      "work_date": "2026-11-12",
+      "start_time": "09:00",
+      "end_time": "14:00"
+    },
+    {
+      "manager_id": 2,
+      "work_date": "2026-11-12",
+      "start_time": "09:00",
+      "end_time": "22:00"
+    },
+    {
+      "manager_id": 3,
+      "work_date": "2026-11-12",
+      "start_time": "12:00",
+      "end_time": "22:00"
+    }
+  ]
+}
