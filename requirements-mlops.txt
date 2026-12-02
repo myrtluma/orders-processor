@@ -1,3 +1,0 @@
-# Local application exporter and lightweight tracking client.
-prometheus-client==0.22.1
-mlflow-skinny==3.5.1

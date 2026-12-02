@@ -1,9 +1,8 @@
 # Deny by default: only code and dependency manifests enter the build context.
 **
 !Dockerfile
-!requirements.txt
-!requirements-mlops.txt
-!requirements-gliner.txt
+!pyproject.toml
+!poetry.lock
 !main.py
 !alembic.ini
 !app/

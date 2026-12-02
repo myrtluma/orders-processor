@@ -1,19 +1,34 @@
 FROM python:3.12-slim
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    POETRY_NO_INTERACTION=1
+
 WORKDIR /app
-COPY requirements.txt requirements-mlops.txt requirements-gliner.txt ./
-# CPU-only PyTorch; model training is performed separately in Colab.
-RUN python -m pip install --upgrade pip \
- && python -m pip install torch --index-url https://download.pytorch.org/whl/cpu \
- && python -m pip install -r requirements.txt -r requirements-mlops.txt -r requirements-gliner.txt \
- && python -m spacy download ru_core_news_lg \
+
+# Install Poetry and create an isolated application environment.
+RUN python -m pip install poetry==2.5.2 \
+ && python -m venv /opt/venv
+
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
+# Install locked production dependencies.
+COPY pyproject.toml poetry.lock ./
+
+RUN poetry install --only main --no-root \
  && python -m pip check
+
 COPY app ./app
 COPY scripts ./scripts
 COPY migrations ./migrations
-COPY checks ./checks
+COPY tests ./tests
 COPY main.py alembic.ini ./
-# Runtime files are mounted by Compose, never baked into the image.
+
+# Runtime files are mounted by Compose.
 RUN mkdir -p data models models_registry results datasets configs certs
+
 EXPOSE 8000
+
 CMD ["python", "main.py", "--watch", "--metrics", "--lifecycle"]
