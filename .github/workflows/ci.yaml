@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Проверка кода и тестирование
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Настройка Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Установка Poetry
+        run: pipx install poetry==2.5.2
+
+      - name: Проверка зависимостей
+        run: poetry check --lock
+
+      - name: Установка зависимостей
+        run: poetry install --with optimization --no-root
+
+      - name: Проверка совместимости библиотек
+        run: poetry run python -m pip check
+
+      - name: Pre-commit
+        run: poetry run pre-commit run --all-files
+
+      - name: Автоматические тесты
+        run: poetry run python -m unittest discover -s tests -t . -v
+
+      - name: Интеграционное тестирование
+        run: poetry run python -m tests.run_pipeline
+
+  docker-build:
+    name: Сборка и тестирование Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Сборка Docker-образа
+        run: docker build -t orders-processor:ci .
+
+      - name: Проверка зависимостей
+        run: docker run --rm orders-processor:ci python -m pip check
+
+      - name: Интеграционное тестирование
+        run: |
+          docker run --rm \
+            --mount "type=bind,source=$PWD/configs,target=/app/configs,readonly" \
+            orders-processor:ci \
+            python -m tests.run_pipeline
